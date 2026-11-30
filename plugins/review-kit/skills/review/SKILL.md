@@ -60,17 +60,38 @@ A candidate becomes a finding only when you can state a concrete input or state 
 - Where it is cheap, run the existing tests or a small reproduction.
 - If you cannot confirm it but it matters, list it as a **question**, not a finding.
 - Report only problems the change introduces or makes worse. A pre-existing bug nearby gets at most one line under "Not from this change".
+- Nits cannot "fail", so this test does not fit them. They go through their own bar in section 5 instead, and it is just as strict.
 - If verification leaves nothing, say the change looks good. Never invent findings to fill the list.
 
 ## 5. Severity
 
 - 🔴 **Blocking** — will cause a bug, security problem, data loss or a broken contract. Must be fixed before merge.
 - 🟡 **Should fix** — real problem with limited impact, or a missing test for new behaviour.
-- 🔵 **Nit** — optional improvement. At most 5; drop the rest.
+- 🔵 **Nit** — a small improvement that is optional to make but still worth the author's time. It must pass the bar below.
 
 Questions are marked ❓. Use these markers on the section headings of the report only, so severity can be seen at a glance; do not add other emojis.
 
-Verdict: ❌ **Request changes** (any blocking), 💬 **Approve with comments** (should-fix or nits only), ✅ **Approve** (nothing found).
+Verdict: ❌ **Request changes** (any blocking), 💬 **Approve with comments** (any should-fix), ✅ **Approve** (nothing found, or nits only). Nits never change the verdict.
+
+### The bar for a nit
+
+A nit is something the author would probably change if a careful colleague pointed it out. It is not the place for observations that did not qualify as findings. Authors judge a review by its weakest comment: one empty nit makes the real findings above it easier to dismiss, and a review that always has nits teaches people to stop reading them.
+
+Report a nit only when all three hold:
+
+- **It is about a line this change adds or modifies.** Not about code that was already there.
+- **You can say what gets worse if it stays.** For example: a reader will be misled about what the code does, the next change here becomes harder or riskier, or it contradicts how this repo already does the same thing. In the last case, point to the rule or the existing code.
+- **You can name the exact change to make, and it is small.**
+
+These are not nits, so leave them out:
+
+- another way to write the same thing that is no clearer or safer;
+- a name you would have chosen differently, when the existing one is not misleading;
+- "consider adding" a comment, validation, logging or a test, with no named case that needs it;
+- a remark that describes the code without asking for a change;
+- anything a linter or formatter would handle.
+
+Most changes have no nits, and that is the expected result, not a gap in the review. There is no number to aim for. If more than 5 pass the bar, keep the 5 the author gains most from and drop the rest.
 
 ## 6. Report
 
@@ -94,7 +115,7 @@ Show the review in the conversation in exactly this shape. It is also the commen
 
 ### 🔵 Nits (<n>)
 
-- `path/to/file.ext:10` — <one line>
+- `path/to/file.ext:10` — <the change to make, and what it avoids, in one line>
 
 ### ❓ Questions
 
@@ -106,6 +127,7 @@ _Reviewed at <short sha>. Not covered: <skipped files or areas, or "nothing">._
 Rules for the text:
 
 - Omit any section that is empty.
+- When there are no findings, use the summary to say what you checked (callers traced, edge cases tried, tests run). A clean review should carry that information instead of filler comments.
 - Line numbers refer to the reviewed version of the file.
 - Write about the code, never about the author. Neutral and specific; no praise padding, no lecture.
 - One finding per problem. If the same mistake appears in several places, report it once and list the locations.

@@ -7,7 +7,7 @@ A code review skill for [Claude Code](https://code.claude.com/docs/en/overview).
 - **Branch review:** "review my changes" diffs your current branch against the base branch, including uncommitted work.
 - **PR review:** "review PR 123" (or a PR link) reads the PR with the `gh` CLI, without switching branches or touching your working tree.
 - **Verified findings only:** every finding names the file and line, what is wrong, a concrete case where it breaks, and a suggested fix. Anything that can't be confirmed is dropped or listed as a question.
-- **Grouped by severity:** Blocking, Should fix, Nits (at most 5), Questions, with a verdict at the top.
+- **Grouped by severity:** Blocking, Should fix, Nits (only ones worth acting on, at most 5), Questions, with a verdict at the top.
 - **One comment:** posting is opt-in. The whole review goes out as a single PR comment, and a re-review updates that comment instead of adding another.
 
 It reviews only. It does not change code unless you ask it to fix the findings afterwards.
