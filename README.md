@@ -55,12 +55,25 @@ The skill is generic on purpose. To give it your project's rules, add a `REVIEW.
 - Ignore `src/generated/`.
 ```
 
+## Verification skill for your project
+
+The plugin has a second skill, `create-verification-skill`. It writes a skill into your own repo, `.claude/skills/verify-<app>/`, that tells any later Claude session how to launch your app in isolation, use it the way a user does, and capture evidence that a feature works.
+
+```text
+create a verification skill for this repo
+```
+
+Or run it directly with `/review-kit:create-verification-skill`.
+
+It reads the repo to learn how the app runs, writes the skill and a map of the main features, then follows its own instructions once to prove they work. It writes only under `.claude/skills/verify-<app>/` and does not change your code. Commit the result to share it with your team.
+
 ## Repository layout
 
 ```
 .claude-plugin/marketplace.json            marketplace catalog
 plugins/review-kit/.claude-plugin/plugin.json   plugin manifest
 plugins/review-kit/skills/review/SKILL.md  the review skill
+plugins/review-kit/skills/create-verification-skill/SKILL.md   the verification skill generator
 examples/                                  sample diffs with expected findings
 ```
 
