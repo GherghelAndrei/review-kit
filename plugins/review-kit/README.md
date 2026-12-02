@@ -40,6 +40,10 @@ After the review, say `post it` to publish it as one PR comment. Claude shows th
 
 Add a `REVIEW.md` at the root of the repo being reviewed to give the skill your project's rules. It reads that file before reviewing, and its rules take priority over the defaults.
 
+## Verification skill
+
+Say `create a verification skill for this repo`, or run `/review-kit:create-verification-skill`. It writes `.claude/skills/verify-<app>/` into your repo: instructions for launching your app in isolation, using it like a user and capturing evidence, plus a map of the main features. It runs its own instructions once before handing them over and does not change your code.
+
 ## More
 
 Full documentation, examples and contributing notes are in the [repository README](https://github.com/GherghelAndrei/review-kit#readme).

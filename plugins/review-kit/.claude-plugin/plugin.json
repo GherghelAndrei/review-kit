@@ -1,7 +1,7 @@
 {
   "name": "review-kit",
   "description": "Review a local branch against main, or a PR by number or URL, and report verified findings grouped by severity",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Andrei Gherghel"
   },
